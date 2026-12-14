@@ -1,15 +1,45 @@
 @if (errorService.message(); as message) {
   <div class="error-banner">
     <p>{{ message }}</p>
-    <button type="button" (click)="errorService.clear()">Dismiss</button>
+    <button matButton type="button" (click)="errorService.clear()">Dismiss</button>
   </div>
 }
-  <nav>
-    <button type="button" (click)="toggleGuard.toggleGuard()">
-      {{ toggleGuard.guardEnabled() ? 'Unlock' : 'Lock' }}
-    </button>
+
+<mat-sidenav-container class="app-container">
+  <mat-sidenav #drawer mode="over">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/pokemon" (click)="drawer.close()">Pokemon</a>
+      <a mat-list-item routerLink="/pokemon/add" (click)="drawer.close()">Add Pokemon</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar>
+      @if (isHandset()) {
+        <button matIconButton type="button" aria-label="Open navigation menu" (click)="drawer.open()">
+          <mat-icon>menu</mat-icon>
+        </button>
+      }
+      <span>Pokemon Team</span>
+
+      @if (!isHandset()) {
+        <a matButton routerLink="/pokemon" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Pokemon</a>
+        <a matButton routerLink="/pokemon/add" routerLinkActive="active">Add Pokemon</a>
+      }
+
+      <span class="spacer"></span>
+
+      <button matButton type="button" (click)="toggleGuard.toggleGuard()">
+        {{ toggleGuard.guardEnabled() ? 'Unlock' : 'Lock' }}
+      </button>
+    </mat-toolbar>
+
     @if (loadingService.isLoading()) {
-      <span>Loading...</span>
+      <mat-progress-bar mode="indeterminate" />
     }
-  </nav>
-<router-outlet />
+
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,9 +1,12 @@
 <h2> Pokemon Team </h2>
 <h4>Changes are only saved on this device</h4>
-<a routerLink="/pokemon/add">Add pokemon</a>
+<a matButton="filled" routerLink="/pokemon/add">
+  <mat-icon>add</mat-icon>
+  Add pokemon
+</a>
 <p> </p>
 <label>Sort by:</label>
-<select #sort [value]="savedService.sortOrder()" (change)="savedService.sortOrder.set(sort.value)">
+<select #sort [value]="savedService.sortOrder()" (change)="changeSort(sort.value)">
   <option value="number">Default order</option>
   <option value="name">Name (A-Z)</option>
 </select>
@@ -13,15 +16,26 @@
 } @else if (error()) {
   <p>Error</p>
 } @else {
-@for (pokemon of sortedList(); track pokemon.id) {
-  <app-pokemon-list-item [pokemon]="pokemon" highlightColor="#f0e446"/>
-    <!--(pokemonOpened)="onPokemonOpened($event)"-->
-    <a [routerLink]="['/pokemon', pokemon.id]">Details</a>
-    <button type="button" [routerLink]="['/pokemon/edit', pokemon.id]">Edit pokemon</button>
-    <button type="button" appConfirm="Do you want to delete this pokemon?" (confirmed)="deletePokemon(pokemon.id)">Delete</button>
-} @empty {
-  <p>No Pokemon to show.</p>
-}
+  @for (pokemon of pagedList(); track pokemon.id) {
+    <app-pokemon-list-item [pokemon]="pokemon" highlightColor="#f0e446"/>
+    <div class="item-actions">
+      <a matButton [routerLink]="['/pokemon', pokemon.id]">Details</a>
+      <button matButton type="button" [routerLink]="['/pokemon/edit', pokemon.id]">Edit pokemon</button>
+      <button matIconButton type="button" aria-label="Delete this pokemon" appConfirm="Do you want to delete this pokemon?" (confirmed)="deletePokemon(pokemon.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  } @empty {
+    <p>No Pokemon to show.</p>
+  }
+
+  <mat-paginator
+    [length]="sortedList().length"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="onPage($event)"
+    aria-label="Select page of Pokemon" />
 
   <h2>Saved Pokemon</h2>
   @for (pokemon of savedPokemon(); track pokemon.id) {
@@ -30,18 +44,6 @@
     <p>Not saved pokemon to show</p>
   }
 }
-
-<!--<h3>Pokemon with mega evolution: </h3>-->
-<!--@for (pokemon of megaPokemon(); track pokemon.id) {-->
-
-<!--  <p>{{pokemon.name}}</p>-->
-
-<!--} @empty {-->
-<!--  <p>No Pokemon with mega evolution</p>-->
-<!--}-->
-<!--}-->
-<!--<h3>MegaPokemon Count</h3>-->
-<!--<p>Total pokemon with mega evolution {{megaPokemonCount()}}</p>-->
 
 <h3>URL</h3>
 <p>Data source - Placeholder: {{apiBaseUrl}}</p>

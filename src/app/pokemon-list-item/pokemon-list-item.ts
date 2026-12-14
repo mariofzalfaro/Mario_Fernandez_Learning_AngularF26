@@ -4,6 +4,7 @@ import {DecimalPipe, TitleCasePipe} from '@angular/common';
 import {PokemonNamePipe} from '../pokemon-name-pipe';
 import {GenerationPipe} from '../generation-pipe';
 import {Highlight} from '../directives/highlight';
+import {MatCardModule} from '@angular/material/card';
 
 
 @Component({
@@ -11,11 +12,12 @@ import {Highlight} from '../directives/highlight';
     TitleCasePipe,
     DecimalPipe,
     PokemonNamePipe,
-    GenerationPipe
+    GenerationPipe,
+    MatCardModule
   ],
   selector: 'app-pokemon-list-item',
   hostDirectives: [
-  { directive: Highlight, inputs: ['appHighlight: highlightColor'] },
+    { directive: Highlight, inputs: ['appHighlight: highlightColor'] },
   ],
   styleUrl: './pokemon-list-item.css',
   templateUrl: './pokemon-list-item.html',
@@ -30,4 +32,3 @@ export class PokemonListItem {
   }
 
 }
-

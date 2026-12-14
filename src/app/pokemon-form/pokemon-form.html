@@ -3,51 +3,34 @@
 } @else {
   <h1>ADD POKEMON</h1>
 }
-<form [formGroup]="pokeForm" (ngSubmit)="onSubmit()">
-  <label>Name:</label>
-  <input type="text" formControlName="name"  #nInput>
-  @if (pokeForm.controls.name.hasError('required') && pokeForm.controls.name.touched) {
-    <p>Name needed.</p>
-  }
-    @if (pokeForm.controls.name.hasError('minlength') && pokeForm.controls.name.touched) {
-      <p>Name must have at least 4 characters.</p>
+<form [formGroup]="pokeForm" (ngSubmit)="onSubmit()" class="pokemon-form">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput type="text" formControlName="name" #nInput>
+    @if (pokeForm.controls.name.hasError('required')) {
+      <mat-error>Name needed.</mat-error>
+    } @else if (pokeForm.controls.name.hasError('minlength')) {
+      <mat-error>Name must have at least 4 characters.</mat-error>
     }
-  <label>Pokedex Number:</label>
-  <input type="number" formControlName="id">
-  @if (pokeForm.controls.id.hasError('pokedexOutOfRange') && pokeForm.controls.id.touched) {
-    <p>Pokedex number must be a number between 1 and 1025.</p>
-  }
-<!--  <label>Type:</label>-->
-<!--  <select formControlName="type">-->
-<!--    <option value="Grass">Grass</option>-->
-<!--    <option value="Fire">Fire</option>-->
-<!--    <option value="Water">Water</option>-->
-<!--    <option value="Electric">Electric</option>-->
-<!--    <option value="Ghost">Ghost</option>-->
-<!--    <option value="Normal">Normal</option>-->
-<!--    <option value="Poison">Poison</option>-->
-<!--    <option value="Ground">Ground</option>-->
-<!--    <option value="Rock">Rock</option>-->
-<!--  </select>-->
-<!--  <label>Generation:</label>-->
-<!--  <select formControlName="Generation">-->
-<!--    <option value="i">I</option>-->
-<!--    <option value="ii">II</option>-->
-<!--    <option value="iii">III</option>-->
-<!--    <option value="iv">IV</option>-->
-<!--    <option value="v">V</option>-->
-<!--    <option value="vi">VI</option>-->
-<!--    <option value="vii">VII</option>-->
-<!--    <option value="viii">VIII</option>-->
-<!--    <option value="ix">IX</option>-->
-<!--  </select>-->
-<!--  <label>Mega Evolution:</label>-->
-<!--  <input type="checkbox" formControlName="megaEvolution">-->
-<!--  @if (pokeForm.hasError('pokedexOutOfGeneration') && (pokeForm.controls.id.touched || pokeForm.controls.generation.touched)) {-->
-<!--    <p>The Pokedex number does not belong to the selected generation.</p>-->
-<!--  }-->
-  <button type="submit" [disabled]="pokeForm.invalid">
-    {{id() ? 'Save Changes' : 'Add'}}
-  </button>
+  </mat-form-field>
 
+  <mat-form-field appearance="outline">
+    <mat-label>Pokedex Number</mat-label>
+    <input matInput type="number" formControlName="id">
+    <mat-hint>A number between 1 and 1025</mat-hint>
+    @if (pokeForm.controls.id.hasError('required')) {
+      <mat-error>Pokedex number is required.</mat-error>
+    } @else if (pokeForm.controls.id.hasError('pokedexOutOfRange')) {
+      <mat-error>Pokedex number must be a number between 1 and 1025.</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-slide-toggle formControlName="megaEvolution">Mega Evolution</mat-slide-toggle>
+
+  <div class="form-actions">
+    <a matButton="outlined" routerLink="/pokemon">Cancel</a>
+    <button matButton="filled" type="submit" [disabled]="pokeForm.invalid">
+      {{id() ? 'Save Changes' : 'Add'}}
+    </button>
+  </div>
 </form>

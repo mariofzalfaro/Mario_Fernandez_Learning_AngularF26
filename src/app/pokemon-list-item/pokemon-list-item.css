@@ -1,4 +1,11 @@
 :host {
-  border: 2px solid red;
+  border: 2px solid var(--mat-sys-primary);
+  border-radius: 12px;
   display: block;
+  margin-top: 16px;
+}
+
+mat-card {
+  background-color: transparent;
+  box-shadow: none;
 }

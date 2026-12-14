@@ -1,5 +1,9 @@
-<div class="pokemon-card" (click)="openPokemon()">
-  <h2>{{ pokemon().name | titlecase | pokemonName }}</h2>
-  <p>Pokedex Number: {{ pokemon().id | number:'3.0-0'}}</p>
-  <p> {{ pokemon().id | generation:'short' }}</p>
-</div>
+<mat-card class="pokemon-card" (click)="openPokemon()">
+  <mat-card-header>
+    <mat-card-title>{{ pokemon().name | titlecase | pokemonName }}</mat-card-title>
+    <mat-card-subtitle>{{ pokemon().id | generation:'short' }}</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>Pokedex Number: {{ pokemon().id | number:'3.0-0'}}</p>
+  </mat-card-content>
+</mat-card>
